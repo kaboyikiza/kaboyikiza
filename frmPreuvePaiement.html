@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Preuve de Paiement – Dossier Mariage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #0074a9;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      background-image: url('COMMUNE.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .header .logo {
+      height: 80px;
+    }
+    .time-box {
+      background-color: #003366;
+      color: orange;
+      font-size: 26px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .title {
+      background-color: #017c88;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+    }
+    .title strong {
+      font-size: 25px;
+      color: white;
+    }
+    .title .btn-retour {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .form-container {
+      background-color: #05050544;
+      color: #000;
+      padding: 30px;
+      border-radius: 15px;
+      margin: 30px auto;
+      max-width: 1200px;
+    }
+    .form-section, .payment-section {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 20px;
+      background-color: #139fc9;
+      margin-bottom: 20px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .btn-group button {
+      min-width: 130px;
+    }
+    .table-container {
+      background-color: #1e7c99;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 30px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+<!-- En-tête -->
+<div class="header">
+  <img src="images.png" alt="Logo" class="logo">
+  <div class="time-box" id="clock">--:--:--</div>
+</div>
+
+<!-- Titre -->
+<div class="title">
+  <strong>PREUVE DE PAIEMENT – DOSSIER DE MARIAGE</strong>
+  <a href="Accueil.html" class="btn btn-secondary btn-sm btn-retour">RETOUR</a>
+</div>
+
+<!-- Formulaire -->
+<div class="form-container">
+  <form action="ajouter_paiement.php" method="post" enctype="multipart/form-data">
+    <div class="row">
+      <!-- Infos Paiement -->
+      <div class="col-md-6 payment-section">
+        <h5 class="mb-3"><i class="bi bi-cash-coin"></i> Informations de Paiement</h5>
+        <div class="mb-3">
+          <label class="form-label">Référence Paiement</label>
+          <input type="text" name="reference" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Montant (USD)</label>
+          <input type="number" name="montant" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Mode de Paiement</label>
+          <select name="mode_paiement" class="form-control" required>
+            <option value="">-- Sélectionner --</option>
+            <option>Espèces</option>
+            <option>Mobile Money</option>
+            <option>Virement Bancaire</option>
+            <option>Chèque</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Motif du Paiement</label>
+          <input type="text" name="motif" class="form-control" value="Dossier Mariage" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Date de Paiement</label>
+          <input type="date" name="date_paiement" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Service Réceptionnaire</label>
+          <input type="text" name="service" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Agent Réceptionnaire</label>
+          <input type="text" name="agent" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Justificatif (PDF/Image)</label>
+          <input type="file" name="justificatif" class="form-control" accept=".pdf,.jpg,.jpeg,.png">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Statut du Paiement</label>
+          <select name="statut" class="form-control" required>
+            <option value="Validé" selected>Validé</option>
+            <option value="En attente">En attente</option>
+            <option value="Rejeté">Rejeté</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Infos Futur Époux -->
+      <div class="col-md-6 form-section">
+        <h5 class="mb-3"><i class="bi bi-person-fill"></i> Infos du Futur Époux</h5>
+        <div class="mb-3">
+          <label class="form-label">Identifiant du Futur Époux</label>
+          <input type="number" name="id_epoux" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Nom Complet de l'Époux</label>
+          <input type="text" name="nom" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Prénom de l'Époux</label>
+          <input type="text" name="prenom" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Contact</label>
+          <input type="text" name="contact" class="form-control" required>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="btn-group">
+      <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Enregistrer</button>
+      <button type="button" class="btn btn-primary"><i class="bi bi-pencil-square"></i> Modifier</button>
+      <button type="button" class="btn btn-danger"><i class="bi bi-trash3"></i> Supprimer</button>
+      <button type="reset" class="btn btn-secondary"><i class="bi bi-arrow-clockwise"></i> Réinitialiser</button>
+    </div>
+  </form>
+
+  <!-- Résultat -->
+  <div class="mt-4 text-center">
+    <h5 class="text-success">Dernier Paiement : <span class="fw-bold">Validé avec succès</span></h5>
+  </div>
+
+  <!-- Recherche -->
+  <form method="get" action="rechercher_paiement.php" class="d-flex mt-4">
+    <input type="text" name="motcle" class="form-control me-2" placeholder="Mot-clé ou Nom">
+    <button class="btn btn-dark" type="submit"><i class="bi bi-search"></i> Rechercher</button>
+  </form>
+
+  <!-- Tableau des paiements -->
+  <div class="table-container">
+    <h5 class="text-center my-4">Historique des Paiements</h5>
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Postnom</th>
+          <th>Prénom</th>
+          <th>Référence</th>
+          <th>Montant</th>
+          <th>Mode</th>
+          <th>Service</th>
+          <th>Agent</th>
+          <th>Date</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php include 'afficher_paiements.php'; ?>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Horloge -->
+<script>
+  function updateClock() {
+    const now = new Date();
+    document.getElementById("clock").innerText = now.toLocaleTimeString();
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+</body>
+</html>

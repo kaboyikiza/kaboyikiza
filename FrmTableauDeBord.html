@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Tableau de Bord - Mariage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .header {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .dashboard-title {
+      margin: 20px 0;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+    .card {
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card i {
+      font-size: 2rem;
+      color: #0074a9;
+    }
+    .card-title {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .chart-container {
+      margin-top: 40px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Commune de Lubumbashi – Tableau de Bord Mariage</h1>
+  </div>
+
+  <div class="container mt-4">
+    <div class="dashboard-title">Bienvenue dans votre espace de gestion</div>
+    <div class="row row-cols-1 row-cols-md-3 g-4" id="cardsContainer">
+      <!-- Les cartes seront insérées dynamiquement par JavaScript -->
+    </div>
+
+    <div class="chart-container mt-5">
+      <h4 class="text-center">Statistiques Globales</h4>
+      <canvas id="statsChart" height="100"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const categories = {
+      futurs_epoux: { label: "Futurs Époux", icon: "bi-person-lines-fill", color: "#0074a9" },
+      officiers_services: { label: "officiers et services", icon: "bi-person-badge-fill", color: "#28a745" },
+      notifications: { label: "Notifications", icon: "bi-chat-dots-fill", color: "#ffc107" },
+      actes_mariage: { label: "Actes Mariage", icon: "bi-file-earmark-text", color: "#dc3545" },
+      paiements: { label: "Paiements", icon: "bi-cash-coin", color: "#17a2b8" },
+      demandes_mariage: { label: "demandes_mariage", icon: "bi-cash-coin", color: "#17a2b8" }
+    };
+
+    fetch('statistiques.php')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('cardsContainer');
+        let chartLabels = [], chartData = [], chartColors = [];
+
+        for (let key in data) {
+          const cat = categories[key];
+          chartLabels.push(cat.label);
+          chartData.push(data[key]);
+          chartColors.push(cat.color);
+
+          const cardHTML = `
+            <div class="col">
+              <div class="card text-center p-3">
+                <i class="bi ${cat.icon}"></i>
+                <div class="card-body">
+                  <h5 class="card-title">${cat.label}</h5>
+                  <p><strong>${data[key]}</strong> enregistrements</p>
+                </div>
+              </div>
+            </div>`;
+          container.innerHTML += cardHTML;
+        }
+
+        const ctx = document.getElementById('statsChart').getContext('2d');
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: chartLabels,
+            datasets: [{
+              label: 'Nombre d\'enregistrements',
+              data: chartData,
+              backgroundColor: chartColors
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: false
+              }
+            }
+          }
+        });
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+
+<?php include 'connexion.php'; ?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Utilisateurs</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+  <h2 class="mb-4">Liste des Utilisateurs</h2>
+  <table class="table table-hover table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Nom</th>
+        <th>Nom d'utilisateur</th>
+        <th>Email</th>
+        <th>Rôle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php
+        $sql = "SELECT * FROM utilisateurs";
+        $stmt = $connexion->query($sql);
+        $i = 1;
+        while ($row = $stmt->fetch()) {
+          echo "<tr>
+                  <td>{$i}</td>
+                  <td>{$row['nom']}</td>
+                  <td>{$row['username']}</td>
+                  <td>{$row['email']}</td>
+                  <td>{$row['role']}</td>
+                </tr>";
+          $i++;
+        }
+      ?>
+    </tbody>
+  </table>
+</body>
+</html>
+
+
+

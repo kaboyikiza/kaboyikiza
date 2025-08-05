@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire Mariage – Commune de Lubumbashi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #0074a9;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .header {
+      background-image: url('COMMUNE.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .header .logo {
+      height: 80px;
+    }
+    .time-box {
+      background-color: #003366;
+      color: orange;
+      font-size: 26px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .title {
+      background-color: #00796b;
+      padding: 10px;
+      text-align: center;
+      position: relative;
+    }
+    .title strong {
+      font-size: 25px;
+      color: white(121, 11, 247);
+    }
+    .title .btn-retour {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .form-container {
+      background-color: #050d1a;
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 30px;
+    }
+    fieldset {
+      border: 1px solid #ffffff;
+      padding: 20px;
+      margin-bottom: 25px;
+      border-radius: 10px;
+    }
+    legend {
+      font-size: 18px;
+      font-weight: bold;
+      color: white;
+      padding: 0 10px;
+    }
+    .form-control::placeholder {
+      font-style: italic;
+      opacity: 0.7;
+    }
+    .btn-primary, .btn-outline-primary {
+      font-weight: bold;
+    }
+    .btn-primary {
+      background-color: red;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: darkred;
+    }
+    .btn-outline-primary {
+      border-color: white;
+      color: white;
+    }
+    .btn-outline-primary:hover {
+      background-color: white;
+      color: #0d6efd;
+    }
+    .text-white label {
+      color: white;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .btn-group .btn {
+      flex: 1;
+      max-width: 250px;
+    }
+    .table-container {
+      margin-top: 40px;
+      background-color: #f8f9fa;
+      padding: 20px;
+      border-radius: 15px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <!-- En-tête -->
+  <div class="header">
+    <img src="images.png" alt="Logo" class="logo">
+    <div class="time-box" id="clock">--:--:--</div>
+  </div>
+
+  <!-- Titre principal -->
+  <div class="title">
+    <strong>FORMULAIRE D'ENREGISTREMENT DES FUTURS ÉPOUX – COMMUNE DE LUBUMBASHI</strong>
+    <a href="Accueil.html" class="btn btn-secondary btn-sm btn-retour">RETOUR</a>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="container">
+    <div class="form-container mx-auto">
+      <form method="post" action="ajouter_epoux.php" class="text-white">
+        <!-- RÉFÉRENCES -->
+        <fieldset>
+          <legend>Références</legend>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label>Identifiant de Futurs Époux</label>
+              <input type="text" name="id_epoux" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label>Date d'enregistrement</label>
+              <input type="date" name="date_enregistrement" class="form-control" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- INFOS MARI -->
+        <fieldset>
+          <legend>Informations du Mari</legend>
+          <div class="row g-3">
+            <div class="col-md-6"><label>Nom complet</label><input type="text" name="nom_mari" class="form-control" required></div>
+            <div class="col-md-6"><label>Date de naissance</label><input type="date" name="date_naissance_mari" class="form-control" required></div>
+            <div class="col-md-6"><label>Lieu de naissance</label><input type="text" name="lieu_naissance_mari" class="form-control"></div>
+            <div class="col-md-6"><label>Province d'origine</label><input type="text" name="province_origine_mari" class="form-control"></div>
+            <div class="col-md-6"><label>Profession</label><input type="text" name="profession_mari" class="form-control"></div>
+            <div class="col-md-6"><label>Nationalité</label><input type="text" name="nationalite_mari" class="form-control"></div>
+            <div class="col-md-6"><label>Nom du père</label><input type="text" name="nom_pere_mari" class="form-control"></div>
+            <div class="col-md-6"><label>Nom de la mère</label><input type="text" name="nom_mere_mari" class="form-control"></div>
+            <div class="col-md-6"><label>Âge au mariage (ans)</label><input type="number" name="age_mariage" class="form-control" required></div>
+            <div class="col-md-6"><label>Adresse</label><input type="text" name="adresse_mari" class="form-control"></div>
+            <div class="col-md-12"><label>Contact</label><input type="text" name="contact_mari" class="form-control"></div>
+          </div>
+        </fieldset>
+
+        <!-- INFOS ÉPOUSE -->
+        <fieldset>
+          <legend>Informations de l'Épouse</legend>
+          <div class="row g-3">
+            <div class="col-md-6"><label>Nom complet</label><input type="text" name="nom_epouse" class="form-control" required></div>
+            <div class="col-md-6"><label>Date de naissance</label><input type="date" name="date_naissance_epouse" class="form-control" required></div>
+            <div class="col-md-6"><label>Âge (ans)</label><input type="number" name="age_epouse" class="form-control"></div>
+            <div class="col-md-6"><label>Lieu de naissance</label><input type="text" name="lieu_naissance_epouse" class="form-control"></div>
+            <div class="col-md-6"><label>Province d'origine</label><input type="text" name="province_origine_epouse" class="form-control"></div>
+            <div class="col-md-6"><label>Profession</label><input type="text" name="profession_epouse" class="form-control"></div>
+            <div class="col-md-6"><label>Nationalité</label><input type="text" name="nationalite_epouse" class="form-control"></div>
+            <div class="col-md-6"><label>Nom du père</label><input type="text" name="nom_pere_epouse" class="form-control"></div>
+            <div class="col-md-6"><label>Nom de la mère</label><input type="text" name="nom_mere_epouse" class="form-control"></div>
+            <div class="col-md-6"><label>Adresse</label><input type="text" name="adresse_epouse" class="form-control"></div>
+            <div class="col-md-12"><label>Contact</label><input type="text" name="contact_epouse" class="form-control"></div>
+          </div>
+        </fieldset>
+
+        <!-- INFOS COMMUNES -->
+        <fieldset>
+          <legend>Informations Communes</legend>
+          <div class="row g-3">
+            <div class="col-md-6"><label>Date prévue du mariage</label><input type="date" name="date_mariage" class="form-control"></div>
+            <div class="col-md-6"><label>Régime matrimonial</label><input type="text" name="regime_matrimonial" class="form-control"></div>
+            <div class="col-md-6"><label>Adresse commune de résidence</label><input type="text" name="adresse_commune" class="form-control"></div>
+            <div class="col-md-6"><label>Nom du Témoin Principal</label><input type="text" name="temoin1" class="form-control"></div>
+            <div class="col-md-6"><label>Nom du Témoin Secondaire</label><input type="text" name="temoin2" class="form-control"></div>
+          </div>
+        </fieldset>
+
+        <!-- BOUTONS -->
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+          <button type="reset" class="btn btn-warning">Réinitialiser</button>
+          <a href="liste_epoux.php" class="btn btn-outline-primary">Voir la liste des époux</a>
+          <a href='fiche_epoux.php?id=<?= $row['id_epoux'] ?>' class='btn btn-sm btn-info'>Fiche</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- TABLEAU DES COUPLES ENREGISTRÉS -->
+    <div class="table-container">
+      <h4 class="text-center my-4">Les Couples Récemment Enregistrés</h4>
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>ID</th>
+            <th>Nom Mari</th>
+            <th>Nom Épouse</th>
+            <th>Date Enreg.</th>
+            <th>Date Mariage</th>
+            <th>Contact Mari</th>
+            <th>Contact Épouse</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Les lignes du tableau seront générées dynamiquement par PHP dans liste_epoux.php -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Horloge -->
+  <script>
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").innerText = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>

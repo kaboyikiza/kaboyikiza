@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Paramètres de la Commune</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    header {
+      background-color: #e9ecef;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 10px;
+      margin-bottom: 30px;
+    }
+    header img {
+      height: 70px;
+    }
+    .title-section {
+      text-align: center;
+    }
+    .card {
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="container py-4">
+
+  <!-- En-tête avec logos -->
+  <header>
+    <img src="logo_rdc.png" alt="Logo RDC">
+    <div class="title-section">
+      <h4 class="fw-bold mb-0">République Démocratique du Congo</h4>
+      <h5 class="text-secondary">Commune de Lubumbashi</h5>
+    </div>
+    <img src="logo_commune.png" alt="Logo Commune">
+  </header>
+
+  <!-- Lecture des paramètres -->
+  <?php
+    $sql = "SELECT * FROM parametres_commune LIMIT 1";
+    $stmt = $connexion->query($sql);
+    $commune = $stmt->fetch();
+  ?>
+
+  <!-- Affichage des paramètres -->
+  <div class="card p-4">
+    <h5 class="card-title text-center mb-4 text-primary"><i class="bi bi-gear-fill"></i> Informations sur la Commune</h5>
+    <table class="table table-bordered">
+      <tr><th>Nom de la Commune</th><td><?= htmlspecialchars($commune['nom_commune']) ?></td></tr>
+      <tr><th>Province</th><td><?= htmlspecialchars($commune['province']) ?></td></tr>
+      <tr><th>Adresse</th><td><?= htmlspecialchars($commune['adresse']) ?></td></tr>
+      <tr><th>Responsable</th><td><?= htmlspecialchars($commune['responsable']) ?></td></tr>
+    </table>
+
+    <div class="text-end">
+      <a href="modifier_parametres.php" class="btn btn-warning">
+        <i class="bi bi-pencil-square"></i> Modifier les paramètres
+      </a>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <footer class="text-center mt-5 text-muted">
+    <small>&copy; <?= date("Y") ?> Commune de Lubumbashi - Tous droits réservés.</small>
+  </footer>
+
+</body>
+</html>
+
+

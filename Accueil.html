@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion du Mariage - Commune de Lubumbashi</title>
+  <!-- Bootstrap CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #3613b6;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    header {
+      background-color: #c4d1da;
+      color: rgb(17, 7, 7);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header img {
+      width: 60px;
+    }
+
+    .user-info {
+      text-align: right;
+      font-size: 0.8rem;
+    }
+
+    .title-section {
+      text-align: center;
+      background-color: #212529;
+      color: white;
+      padding: 20px;
+    }
+
+    .navbar-toggler {
+      background: blue;
+      border: none;
+      color: white;
+    }
+
+    main {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background-color: #2ca8a2;
+      padding: 15px;
+      border-right: 1px solid #dee2e6;
+      width: 250px;
+    }
+
+    .sidebar h5 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .sidebar .nav-link {
+      color: #212529;
+      padding: 10px;
+      border-radius: 4px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar .nav-link:hover {
+      background-color: #0961b9;
+    }
+
+    .content {
+      flex: 1;
+      padding: 40px 20px;
+      background-image: url('4.jpg');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      color: white;
+    }
+
+    .content::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%; width: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .overlay-text {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeInUp 2s ease;
+    }
+
+    .overlay-text h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .objectifs, .stats, .carousel-section {
+      padding: 30px;
+    }
+
+    .footer {
+      background-color: #343a40;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+    }
+
+    .lang-select {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    @media (max-width: 768px) {
+      main { flex-direction: column; }
+      .sidebar { display: none; width: 100%; border-bottom: 1px solid #1a7de0; }
+      .sidebar.show { display: block; }
+    }
+
+    .assistance-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+    .carousel-item img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="LEOPARD.jpg" alt="Logo RDC" />
+    <button class="navbar-toggler d-md-none" onclick="toggleSidebar()">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="user-info">
+      <strong>Admin Mairie</strong><br>
+      <small>Rôle : Administrateur</small>
+    </div>
+    <img src="images.png" alt="Logo Commune" />
+  </header>
+
+  <div class="title-section d-flex align-items-center justify-content-between px-3">
+    <!-- Logo gauche -->
+    <img src="images.png" alt="Logo gauche" class="title-logo">
+  
+    <!-- Titres centraux -->
+    <div class="flex-grow-1 text-center">
+      <h1>République Démocratique du Congo</h1>
+      <h2>Province du Haut-Katanga</h2>
+      <h3>Commune de Lubumbashi – Application de Gestion des Mariages</h3>
+    </div>
+  
+    <!-- Logo droit -->
+    <img src="rdc 2.jpg" alt="Logo droit" class="title-logo">
+  </div>
+  <!-- Sélecteur de langue -->
+  <div class="lang-select">
+    <select class="form-select form-select-sm">
+      <option selected>Français</option>
+      <option>Swahili</option>
+      <option>English</option>
+    </select>
+  </div>
+
+  <main><div class="sidebar" id="sidebar">
+    <h5>Menu Principal</h5>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="FrmTableauDeBord.html"><i class="bi bi-house-door-fill"></i> Tableau de bord</a>
+      <a class="nav-link" href="FrmEnregistrerFuturEpoux.html"><i class="bi bi-person-plus-fill"></i> Gestion des Futurs Époux</a>
+      <a class="nav-link" href="FrmDemandeMariage.html"><i class="bi bi-file-earmark-text-fill"></i> Passer une Demande de mariage</a>
+      <a class="nav-link" href="FrmAjouterOfficier.html"><i class="bi bi-person-badge-fill"></i> Officier et Service État Civil</a>
+      <a class="nav-link" href="FrmNotification.html"><i class="bi bi-bell-fill"></i> Signaler une Notification</a>
+      <a class="nav-link" href="frmPreuvePaiement.html"><i class="bi bi-credit-card-fill"></i> Effectuer le Paiement</a>
+      <a class="nav-link" href="FrmActeMariage.html"><i class="bi bi-journal-text"></i> Éditer Acte De Mariage</a>
+      <a class="nav-link" href="frmASSISTANCE.html"><i class="bi bi-question-circle-fill"></i> Aide et Assistance</a>
+      <a class="nav-link text-danger" href="index.html"><i class="bi bi-box-arrow-right"></i> Déconnexion</a>
+    </nav>
+  </div>
+    <div class="content">
+      <div class="overlay-text">
+        <h1>Bienvenue sur la plateforme officielle de gestion des mariages</h1>
+        <h4 class="mb-4">Commune de Lubumbashi</h4>
+        <p class="lead">
+          Cette application moderne simplifie les démarches administratives liées à l’état civil en matière de mariage.
+        </p>
+        <ul class="list-unstyled text-start mx-auto" style="max-width: 700px;">
+          <li>✅ Déclarer un mariage en ligne et suivre l’évolution du dossier</li>
+          <li>✅ Accéder aux documents officiels : certificats, actes, extraits</li>
+          <li>✅ Planifier les cérémonies avec l’administration locale</li>
+          <li>✅ Recevoir des notifications sur les étapes et rendez-vous</li>
+          <li>✅ Gérer vos données personnelles en toute confidentialité</li>
+        </ul>
+        <p class="mt-4">
+          Un service public numérique, transparent et efficace au service des familles.
+        </p>
+        <p class="fw-bold text-primary">Commune de Lubumbashi — L’innovation au service des citoyens</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Objectifs -->
+  <section class="objectifs bg-light">
+    <div class="container text-center">
+      <h4 class="mb-3">🎯 Objectifs de l'application </h4>
+      <p>
+        Moderniser la gestion des mariages à travers une interface numérique,
+        favoriser la traçabilité des actes civils, sécuriser les données des citoyens et fluidifier les services de l’état civil.
+      </p>
+    </div>
+  </section>
+
+  <!-- Statistiques -->
+  <section class="stats bg-white">
+    <div class="container">
+      <div class="row text-center">
+        <div class="col-md-3">
+          <i class="bi bi-people-fill text-primary fs-1"></i>
+          <h5>Futurs Epoux</h5>
+          <p> inscrits</p>
+        </div>
+        <div class="col-md-3">
+          <i class="bi bi-heart-fill text-danger fs-1"></i>
+          <h5>Mariages</h5>
+          <p>célébrés</p>
+        </div>
+        <div class="col-md-3">
+          <i class="bi bi-shield-lock-fill text-success fs-1"></i>
+          <h5>Officiers</h5>
+          <p> actifs</p>
+        </div>
+        <div class="col-md-3">
+          <i class="bi bi-file-earmark-text-fill fs-1"></i>
+          <h5>Actes délivrés</h5>
+          <p>validés</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie ou Carrousel -->
+  <section class="carousel-section bg-light">
+    <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active"><img src="mariage.jpg" alt="Cérémonie 1"></div>
+        <div class="carousel-item"><img src="marcello.jpg" alt="Cérémonie 2"></div>
+        <div class="carousel-item"><img src="mariage 2.jpg" alt="Cérémonie 3"></div>
+        <div class="carousel-item"><img src="COMMUNE.jpg" alt="Cérémonie 4"></div>
+        <div class="carousel-item"><img src="commmune.jpeg" alt="Cérémonie 5"></div>
+        <div class="carousel-item"><img src="1.jpg" alt="Cérémonie 6"></div>
+        <div class="carousel-item"><img src="2.jpg" alt="Cérémonie 7"></div>
+        <div class="carousel-item"><img src="3.jpg" alt="Cérémonie 8"></div>
+        <div class="carousel-item"><img src="4.jpg" alt="Cérémonie 9"></div>
+        <div class="carousel-item"><img src="5.jpg" alt="Cérémonie 10"></div>
+        <div class="carousel-item"><img src="6.jpg" alt="Cérémonie 11"></div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+  <!-- Bouton Assistance -->
+  <a href="mailto:mairie@lubumbashi.cd" class="btn btn-primary assistance-button">
+    <i class="bi bi-envelope-fill"></i> Assistance
+  </a>
+
+  <footer class="footer">
+    <p>&copy; 2025 Commune de Lubumbashi - Tous droits réservés.</p>
+    <p>
+      <a href="MentionsLegales.html" class="text-white text-decoration-underline">Mentions légales</a> |
+      <a href="Confidentialite.html" class="text-white text-decoration-underline">Confidentialité</a> |
+      Version 1.0.0
+    </p>
+  </footer>
+  <!-- JS Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion - Gestion Mariage Lubumbashi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-image: url('Bague.jpg');
+      background-size: cover;
+      background-position: center;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      height: 100vh;
+    }
+
+    .login-container {
+      background-color: #ffe2b8;
+      border-radius: 10px;
+      border: 2px solid #ccc;
+      padding: 30px 25px;
+      max-width: 450px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px auto;
+    }
+
+    .login-title {
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #002379;
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-weight: 600;
+    }
+
+    .form-control {
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      border-radius: 8px;
+    }
+
+    .input-group .btn {
+      border-radius: 0 8px 8px 0;
+    }
+
+    .error-message {
+      color: red;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container d-flex align-items-center justify-content-center" style="height: 100vh;">
+    <div class="login-container">
+
+      <!-- Logo -->
+      <img src="images.png" alt="Logo UNLU" class="logo">
+
+      <!-- Titre -->
+      <div class="login-title">
+        APPLICATION DE GESTION DU MARIAGE<br>COMMUNE DE LUBUMBASHI
+      </div>
+
+      <!-- Formulaire -->
+      <form id="loginForm">
+        <div class="mb-3">
+          <label for="username" class="form-label">Nom d'utilisateur</label>
+          <input type="text" class="form-control" id="username" placeholder="Entrer le nom d'utilisateur" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Mot de passe</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="password" placeholder="Entrer le mot de passe" required>
+            <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+              <i class="bi bi-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="bi bi-box-arrow-in-right"></i> Se connecter
+        </button>
+
+        <div id="errorMsg" class="error-message"></div>
+      </form>
+
+      <div class="footer-text">© Commune de Lubumbashi - ISP</div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (username === '' || password === '') {
+        errorMsg.textContent = "Tous les champs sont obligatoires.";
+      } else if (username === "admin" && password === "admin") {
+        window.location.href = "chargement.html";
+      } else {
+        errorMsg.textContent = "Nom d'utilisateur ou mot de passe incorrect.";
+      }
+    });
+
+    // Afficher/Masquer le mot de passe
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    togglePassword.addEventListener('click', function () {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      eyeIcon.classList.toggle('bi-eye');
+      eyeIcon.classList.toggle('bi-eye-slash');
+    });
+  </script>
+
+</body>
+</html>

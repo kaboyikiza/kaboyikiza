@@ -1,0 +1,258 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Enregistrement - Acte de Mariage</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #030a16;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: auto;
+      background: #ecc51485;
+      padding: 20px 30px;
+      border-radius: 8px;
+      border: 2px solid #0066cc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 10px;
+      border: 2px solid #0066cc;
+      border-radius: 8px;
+      background-color: #e6f0ff;
+    }
+
+    .header-bar img {
+      width: 80px;
+      height: auto;
+    }
+
+    .header-text {
+      text-align: center;
+      flex-grow: 1;
+      font-size: 18px;
+      font-weight: bold;
+      color: #003366;
+    }
+
+    h3 {
+      text-align: center;
+      margin-top: 20px;
+      color: #004a99;
+    }
+
+    .section-title {
+      background-color: #0066cc;
+      color: white;
+      padding: 8px;
+      margin-top: 20px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      flex: 1 1 200px;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      flex: 2 1 300px;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .form-buttons button {
+      background-color: #0066cc;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .form-buttons button:hover {
+      background-color: #004a99;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 30px;
+      border-collapse: collapse;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #3415e2;
+    }
+
+    a button {
+      background-color: #009933;
+    }
+
+    a button:hover {
+      background-color: #006622;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- EN-TÊTE -->
+  <div class="header-bar">
+    <img src="rdc 2.jpg" alt="Logo gauche">
+    <div class="header-text">
+      République Démocratique du Congo<br>
+      <span style="font-size: 16px;">Commune de Lubumbashi</span><br>
+      Bureau de l'État Civil
+    </div>
+    <img src="images.png" alt="Logo droit">
+  </div>
+
+  <h3>Formulaire d'Enregistrement de l'Acte de Mariage</h3>
+
+  <!-- FORMULAIRE -->
+  <form action="enregistrer_acte.php" method="post" enctype="multipart/form-data">
+    
+    <!-- INFOS ACTE -->
+    <div class="section-title">Informations de l'acte</div>
+    <div class="form-group"><label>Numéro de l'acte :</label><input type="text" name="numero_acte"></div>
+    <div class="form-group"><label>Date de l'acte :</label><input type="date" name="date_acte"></div>
+    <div class="form-group"><label>Officier d'état civil :</label><input type="text" name="officier"></div>
+    <div class="form-group"><label>Commune :</label><input type="text" name="commune"></div>
+    <div class="form-group"><label>Adresse de la commune :</label><input type="text" name="adresse_commune"></div>
+
+    <!-- ÉPOUX -->
+    <div class="section-title">Informations de l'Époux</div>
+    <div class="form-group"><label>Identifiant :</label><input type="text" name="id_epoux"></div>
+    <div class="form-group"><label>Nom complet :</label><input type="text" name="nom_epoux"></div>
+    <div class="form-group"><label>Prénom :</label><input type="text" name="prenom_epoux"></div>
+    <div class="form-group"><label>Âge :</label><input type="number" name="age_epoux"></div>
+    <div class="form-group">
+      <label>Sexe :</label>
+      <select name="sexe_epoux">
+        <option>Masculin</option>
+        <option>Féminin</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Date de naissance :</label><input type="date" name="naissance_epoux"></div>
+    <div class="form-group"><label>Nationalité :</label><input type="text" name="nationalite_epoux"></div>
+    <div class="form-group"><label>Profession :</label><input type="text" name="profession_epoux"></div>
+    <div class="form-group"><label>Domicile :</label><input type="text" name="domicile_epoux"></div>
+
+    <!-- ÉPOUSE -->
+    <div class="section-title">Informations de l'Épouse</div>
+    <div class="form-group"><label>Nom complet :</label><input type="text" name="nom_epouse"></div>
+    <div class="form-group"><label>Prénom :</label><input type="text" name="prenom_epouse"></div>
+    <div class="form-group"><label>Âge :</label><input type="number" name="age_epouse"></div>
+    <div class="form-group">
+      <label>Sexe :</label>
+      <select name="sexe_epouse">
+        <option>Féminin</option>
+        <option>Masculin</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Date de naissance :</label><input type="date" name="naissance_epouse"></div>
+    <div class="form-group"><label>Nationalité :</label><input type="text" name="nationalite_epouse"></div>
+    <div class="form-group"><label>Profession :</label><input type="text" name="profession_epouse"></div>
+    <div class="form-group"><label>Domicile :</label><input type="text" name="domicile_epouse"></div>
+
+    <!-- DÉTAILS MARIAGE -->
+    <div class="section-title">Détails du Mariage</div>
+    <div class="form-group"><label>Date du mariage :</label><input type="date" name="date_mariage"></div>
+    <div class="form-group"><label>Lieu du mariage :</label><input type="text" name="lieu_mariage"></div>
+    <div class="form-group">
+      <label>Régime matrimonial :</label>
+      <select name="regime">
+        <option>-- Sélectionner --</option>
+        <option>Communauté des biens</option>
+        <option>Séparation des biens</option>
+      </select>
+    </div>
+
+    <!-- TÉMOINS -->
+    <div class="section-title">Informations des Témoins</div>
+    <div class="form-group"><label>Témoin Principal :</label><input type="text" name="temoin1"></div>
+    <div class="form-group"><label>Témoin Secondaire :</label><input type="text" name="temoin2"></div>
+
+    <!-- JUSTIFICATIFS -->
+    <div class="section-title">Justificatifs</div>
+    <div class="form-group"><label>Fichiers justificatifs :</label><input type="file" name="justificatifs[]" multiple></div>
+
+    <!-- BOUTONS -->
+    <div class="form-buttons">
+      <button type="submit">Enregistrer</button>
+      <button type="reset">Réinitialiser</button>
+      <a href="liste_actes.php"><button type="button">Voir les actes</button></a>
+      <a href="generer_acte_pdf.php"><button type="button">Générer l'acte de mariage</button></a>
+    </div>
+  </form>
+
+  <!-- TABLE ACTES -->
+  <div class="section-title">Actes Enregistrés Récemment</div>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Numéro</th>
+        <th>Date</th>
+        <th>Époux</th>
+        <th>Épouse</th>
+        <th>Commune</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td colspan="6">Aucun enregistrement</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>
+    © 2025 Commune de Lubumbashi - Tous droits réservés
+  </footer>
+</div>
+</body>
+</html>
